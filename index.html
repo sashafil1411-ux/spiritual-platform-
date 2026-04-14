@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Spiritual Platform</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial;
+  background:
+    radial-gradient(circle at top,#ffe3f3 0%,#f7d6ff 40%,#0b0b14 100%);
+  color:white;
+  overflow-x:hidden;
+}
+
+.pinkGlow{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle at 30% 20%, #ffb6d580, transparent 60%),
+             radial-gradient(circle at 70% 70%, #ff4fbf40, transparent 60%);
+  z-index:-2;
+}
+
+.bg{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:
+    radial-gradient(circle at 20% 20%, #7c4dff30, transparent 40%),
+    radial-gradient(circle at 80% 30%, #ff4fbf25, transparent 40%);
+  filter:blur(60px);
+  z-index:-1;
+}
+
+header{
+  text-align:center;
+  padding:120px 20px 40px;
+}
+
+header h1{
+  font-size:58px;
+  background:linear-gradient(90deg,#ff6fb1,#c084fc,#7c4dff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+header p{
+  max-width:750px;
+  margin:auto;
+  opacity:0.75;
+  line-height:1.7;
+}
+
+.section{
+  width:92%;
+  margin:60px auto;
+  padding:35px;
+  border-radius:26px;
+  background:rgba(255,255,255,0.07);
+  backdrop-filter: blur(20px);
+}
+
+.scroll{
+  display:flex;
+  overflow-x:auto;
+  gap:18px;
+  padding:20px;
+}
+
+.card{
+  min-width:280px;
+  height:170px;
+  border-radius:18px;
+  background-size:cover;
+  background-position:center;
+  position:relative;
+  flex-shrink:0;
+}
+
+.card span{
+  position:absolute;
+  bottom:10px;
+  left:10px;
+  background:rgba(0,0,0,0.5);
+  padding:6px 10px;
+  border-radius:10px;
+}
+
+.panel{display:none;}
+.panel.active{display:block;}
+
+.btn{
+  padding:14px 24px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#ff4fbf,#7c4dff);
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+#scan{
+  display:none;
+  text-align:center;
+  padding:40px;
+}
+
+.bar{
+  width:0%;
+  height:4px;
+  margin:20px auto;
+  background:linear-gradient(90deg,#ff4fbf,#7c4dff);
+  border-radius:10px;
+  transition:2.5s ease;
+}
+
+.q{display:none;}
+.q.active{display:block;}
+
+#test{display:none;}
+#intro{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at top,#1a0b2e,#05050a);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  z-index:99999;
+  animation:fadeOutIntro 2.8s ease forwards;
+}
+
+.introText{
+  font-size:28px;
+  letter-spacing:2px;
+  background:linear-gradient(90deg,#ff4fbf,#7c4dff,#9b7bff);
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:zoom 1.2s ease;
+}
+
+.introSub{
+  margin-top:10px;
+  opacity:0.6;
+  font-size:14px;
+  animation:fadeIn 1.5s ease;
+}
+
+@keyframes zoom{
+  from{transform:scale(0.8); opacity:0;}
+  to{transform:scale(1); opacity:1;}
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:0.6;}
+}
+
+@keyframes fadeOutIntro{
+  0%{opacity:1;}
+  70%{opacity:1;}
+  100%{opacity:0; visibility:hidden;}
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at center, rgba(255,79,191,0.08), transparent 60%);
+  animation:breath 6s ease-in-out infinite;
+  pointer-events:none;
+}
+
+@keyframes breath{
+  0%{transform:scale(1); opacity:0.3;}
+  50%{transform:scale(1.05); opacity:0.6;}
+  100%{transform:scale(1); opacity:0.3;}
+}
+#energyScan{
+  display:none;
+  text-align:center;
+  padding:40px;
+}
+
+.scanLine{
+  width:0%;
+  height:2px;
+  background:linear-gradient(90deg,#ff4fbf,#7c4dff);
+  margin:20px auto;
+  animation:scanMove 2s ease forwards;
+}
+
+@keyframes scanMove{
+  to{width:100%;}
+}
+
+.scanText{
+  opacity:0.7;
+  font-size:14px;
+}
+.psychText{
+  opacity:0;
+  transform:translateY(10px);
+  animation:psychIn 0.8s ease forwards;
+}
+
+@keyframes psychIn{
+  to{opacity:1; transform:translateY(0);}
+}
+#test{
+  display:none;
+  opacity:0;
+  transform:translateY(20px) scale(0.98);
+  filter:blur(10px);
+  transition:all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#test.show{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  filter:blur(0);
+}
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  filter:blur(10px);
+  transition:all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.show{
+  opacity:1;
+  transform:translateY(0);
+  filter:blur(0);
+}
+body{
+  perspective:1200px;
+}
+
+.reveal{
+  opacity:0;
+  transform: translateY(60px) scale(0.95) rotateX(8deg);
+  filter: blur(12px);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: top;
+}
+
+.reveal.show{
+  opacity:1;
+  transform: translateY(0) scale(1) rotateX(0deg);
+  filter: blur(0);
+}
+  .reveal.active-focus{
+  transform: translateY(-10px) scale(1.08) translateZ(80px);
+  filter: blur(0);
+  z-index:10;
+  box-shadow: 0 30px 80px rgba(255,79,191,0.25);
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+  <div class="introText">Entering Inner Space...</div>
+  <div class="introSub">scanning consciousness</div>
+</div>
+<div class="pinkGlow"></div>
+<div class="bg"></div>
+
+<header>
+<h1>🌸 Spiritual Platform</h1>
+<p>Простір глибоких психологічних і енергетичних практик</p>
+</header>
+
+<div class="section">
+<h2>✨ Про простір</h2>
+<p>
+Це не просто сайт. Це цифровий простір, де кожен блок — це частина внутрішнього шляху людини.
+Тут немає випадкових рішень або поверхневих пояснень.
+</p>
+<p>
+Ми працюємо з глибинними станами, внутрішніми конфліктами та підсвідомими сценаріями, які формують життя.
+</p>
+<p>
+Ти не просто читаєш — ти занурюєшся.
+</p>
+</div>
+
+<div class="section reveal">
+<h2>✨ Практики</h2>
+
+<div class="scroll">
+
+<div class="card" style="background-image:url('https://images.unsplash.com/photo-1506126613408-eca07ce68773')" onclick="openPanel(1)">
+<span>Гра Ліла</span>
+</div>
+
+<div class="card" style="background-image:url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429')" onclick="openPanel(2)">
+<span>Кундаліні</span>
+</div>
+
+<div class="card" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee')" onclick="openPanel(3)">
+<span>Арт</span>
+</div>
+
+<div class="card" style="background-image:url('https://images.unsplash.com/photo-1529070538774-1843cb3265df')" onclick="openPanel(4)">
+<span>Акаші</span>
+</div>
+
+</div>
+</div>
+
+<div id="p1" class="panel section reveral">
+<h2>✨ Гра Ліла</h2>
+<p>
+Глибока трансформаційна психологічна гра, яка допомагає побачити свій внутрішній стан, обмеження та сценарії, що впливають на життя.
+Через запит і процес гри відкриваються відповіді, приходить розуміння себе і з’являється ясність, куди рухатися далі.
+Це не про “випадковість”, а про готовність побачити правду і почати діяти.
+</p>
+</div>
+
+<div id="p2" class="panel section reveral">
+<h2>🧘‍♀️ Кундаліні медитації</h2>
+<p>
+Практики, які працюють одночасно з тілом, психікою та енергією.
+Допомагають зняти напругу, знизити рівень стресу, заспокоїти розум і відновити контакт із собою.
+Регулярна практика дає більше енергії, ясності, внутрішньої опори і допомагає легше проживати життєві ситуації.
+</p>
+</div>
+
+<div id="p3" class="panel section reveral">
+<h2>🎨 Арт-терапія / арт-коучинг</h2>
+<p>
+М’який і водночас глибокий спосіб пропрацювання через творчість.
+Допомагає прожити емоції, знизити внутрішню напругу, знайти відповіді та отримати ресурс.
+Не потребує вміння малювати — важливий сам процес і контакт із собою.
+</p>
+</div>
+
+<div id="p4" class="panel section reveral">
+<h2>🔮 Хроніки Акаші</h2>
+<p>
+Робота з вашим запитом через доступ до інформаційного поля.
+Ви задаєте питання і отримуєте відповіді, що допомагають зрозуміти причини ситуацій, свої стани та напрямок руху.
+Це про глибше бачення і розуміння життя.
+</p>
+</div>
+
+<div id="scan">
+<p>scanning consciousness...</p>
+<div class="bar" id="bar"></div>
+</div>
+
+<div class="section">
+
+<div id="energyScan">
+  <div class="scanLine"></div>
+  <div class="scanText">scanning emotional field...</div>
+</div>
+<h2>🧠 Діагностика стану</h2>
+
+<button id="startBtn" class="btn" onclick="beginScan()">Почати діагностику</button>
+
+<div id="test">
+
+<div class="q active">
+<p>Коли ти востаннє відчував(ла) внутрішній спокій?</p>
+<button class="btn" onclick="next(1)">Давно</button>
+<button class="btn" onclick="next(2)">Нещодавно</button>
+<button class="btn" onclick="next(3)">Не пам’ятаю</button>
+</div>
+
+<div class="q">
+<p>Чи є зараз тривожність без причини?</p>
+<button class="btn" onclick="next(3)">Так</button>
+<button class="btn" onclick="next(2)">Іноді</button>
+<button class="btn" onclick="next(1)">Ні</button>
+</div>
+
+<div class="q">
+<p>Чи складно тобі відпочивати без почуття провини?</p>
+<button class="btn" onclick="next(3)">Так</button>
+<button class="btn" onclick="next(2)">Іноді</button>
+<button class="btn" onclick="next(1)">Ні</button>
+</div>
+
+<div class="q">
+<p>Чи відчуваєш ти емоційне виснаження?</p>
+<button class="btn" onclick="next(3)">Так</button>
+<button class="btn" onclick="next(2)">Трохи</button>
+<button class="btn" onclick="next(1)">Ні</button>
+</div>
+
+<div class="q">
+<p>Чи є відчуття “я застряг(ла) на місці”?</p>
+<button class="btn" onclick="next(3)">Так</button>
+<button class="btn" onclick="next(2)">Іноді</button>
+<button class="btn" onclick="next(1)">Ні</button>
+</div>
+
+<div class="q">
+<p>Чи є у тебе зараз ясність куди рухатись?</p>
+<button class="btn" onclick="next(1)">Так</button>
+<button class="btn" onclick="next(2)">Частково</button>
+<button class="btn" onclick="next(3)">Ні</button>
+</div>
+
+<div class="q">
+<p>Коли ти востаннє був(ла) щасливим по-справжньому?</p>
+<button class="btn" onclick="next(1)">Давно</button>
+<button class="btn" onclick="next(2)">Недавно</button>
+<button class="btn" onclick="next(3)">Часто</button>
+<button class="btn" onclick="next(2)">Вчора</button>
+</div>
+
+<div class="q">
+<p>Чи є внутрішня тривога?</p>
+<button class="btn" onclick="next(3)">Так</button>
+<button class="btn" onclick="next(1)">Ні</button>
+<button class="btn" onclick="next(2)">Іноді</button>
+</div>
+
+<div class="q">
+<p>Чи відчуваєш ти втому без причини?</p>
+<button class="btn" onclick="next(3)">Так</button>
+<button class="btn" onclick="next(2)">Іноді</button>
+<button class="btn" onclick="next(1)">Ні</button>
+</div>
+
+<div class="q">
+<p>Чи є ясність у житті?</p>
+<button class="btn" onclick="next(1)">Так</button>
+<button class="btn" onclick="next(2)">Частково</button>
+<button class="btn" onclick="next(3)">Ні</button>
+</div>
+
+<div id="result"></div>
+
+</div>
+</div>
+
+<script>
+
+let q=document.querySelectorAll('.q');
+let i=0;
+let score=0;
+
+function openPanel(n){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.getElementById('p'+n).classList.add('active');
+}
+
+function beginScan(){
+
+playScanSound();
+
+document.getElementById("startBtn").style.display="none";
+
+document.getElementById("energyScan").style.display="block";
+
+setTimeout(()=>{
+  document.getElementById("energyScan").style.display="none";
+
+  let test = document.getElementById("test");
+  test.style.display="block";
+
+  setTimeout(()=>{
+    test.classList.add("show");
+  },50);
+
+},2000);
+
+}
+
+function next(v){
+
+score+=v;
+
+q[i].classList.remove('active');
+i++;
+
+if(i<q.length){
+q[i].classList.add('active');
+}else{
+finish();
+}
+
+}
+
+function finish(){
+
+let text="";
+
+if(score<=7){
+text="🌿 Ваш психоемоційний стан відносно стабільний, але є приховане напруження, яке ви, ймовірно, звикли не помічати.";
+}
+
+else if(score<=14){
+text="✨ Ви перебуваєте у фазі внутрішньої трансформації. Старі способи реагування більше не дають відчуття стабільності.";
+}
+
+else{
+text="💎 Високий рівень внутрішнього навантаження. Це стан, коли психіка вже сигналізує про необхідність глибокого перезавантаження.";
+}
+
+document.getElementById("result").innerHTML = `
+  <div class="psychText">
+    ${text}
+
+    <br><br>
+
+    <div style="opacity:0.8;margin-top:10px">
+      Рекомендація: індивідуальна сесія допоможе швидко стабілізувати стан і повернути ясність.
+    </div>
+
+    <br>
+
+    <a class="btn" href="https://t.me/elena_orl_ova">
+      📩 Записатися
+    </a>
+  </div>
+`;
+}
+
+function playScanSound(){
+  let audio = document.getElementById("scanSound");
+  if(audio){
+    audio.volume = 0.4;
+    audio.play();
+  }
+}
+function revealOnScroll(){
+  let elements = document.querySelectorAll(".reveal");
+
+  elements.forEach((el, index)=>{
+    let rect = el.getBoundingClientRect();
+
+    if(rect.top < window.innerHeight - 100){
+      setTimeout(()=>{
+        el.classList.add("show");
+      }, index * 120);
+    }
+  });
+}
+
+window.addEventListener("scroll", revealOnScroll);
+window.addEventListener("load", revealOnScroll);
+
+function depthParallax(){
+  let elements = document.querySelectorAll(".reveal");
+
+  elements.forEach((el)=>{
+    let rect = el.getBoundingClientRect();
+    let center = window.innerHeight / 2;
+
+    let distance = rect.top - center;
+
+    let move = distance * 0.02;
+
+    el.style.transform += ` translateZ(${move}px)`;
+  });
+}
+
+window.addEventListener("scroll", depthParallax);
+function setActiveFocus(){
+  let blocks = document.querySelectorAll(".reveal");
+
+  let center = window.innerHeight / 2;
+
+  blocks.forEach(el=>{
+    let rect = el.getBoundingClientRect();
+    let distance = Math.abs(rect.top - center);
+
+    // убираем фокус у всех
+    el.classList.remove("active-focus");
+
+    // если блок ближе всего к центру — делаем активным
+    if(distance < 120 && rect.top < window.innerHeight){
+      el.classList.add("active-focus");
+    }
+  });
+}
+
+window.addEventListener("scroll", setActiveFocus);
+window.addEventListener("load", setActiveFocus);
+</script> 
+
+<audio id="scanSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_f1b1b5c3c1.mp3?filename=ambient-scan-110221.mp3"></audio>
+</body>
+</html>
